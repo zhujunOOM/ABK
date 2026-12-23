@@ -391,35 +391,35 @@ jobs:
           CONFIG_TMPFS_POSIX_ACL=y
           CONFIG_HEADERS_INSTALL=n
           EOF
-          # ===== Droidspaces container support (KMI-safe: config only, no source patches) =====
+          # Droidspaces container support (KMI-safe: config only, no source patches)
           if [ "$KERNEL_VERSION" = "5.15" ]; then
-            cat >> "$DEFCONFIG_PATH" <<'DSEOF'
-            CONFIG_NAMESPACES=y
-            CONFIG_UTS_NS=y
-            CONFIG_IPC_NS=y
-            CONFIG_PID_NS=y
-            CONFIG_USER_NS=y
-            CONFIG_NET_NS=y
-            CONFIG_SYSVIPC=y
-            CONFIG_SYSVIPC_SYSCTL=y
-            CONFIG_POSIX_MQUEUE=y
-            CONFIG_POSIX_MQUEUE_SYSCTL=y
-            CONFIG_DEVTMPFS=y
-            CONFIG_DEVTMPFS_MOUNT=y
-            CONFIG_NTSYNC=y
-            CONFIG_MACVLAN=y
-            CONFIG_CGROUP_PIDS=y
-            CONFIG_CFS_BANDWIDTH=y
-            CONFIG_CGROUP_BPF=y
-            CONFIG_MEMCG=y
-            CONFIG_BLK_CGROUP=y
-            CONFIG_BRIDGE=y
-            CONFIG_VETH=y
-            CONFIG_TUN=y
-            CONFIG_OVERLAY_FS=y
-            CONFIG_FUSE_FS=y
-            DSEOF
-            echo "Droidspaces configs appended: 24 items"
+          cat >> "$DEFCONFIG_PATH" <<'DSDSEOF'
+          CONFIG_NAMESPACES=y
+          CONFIG_UTS_NS=y
+          CONFIG_IPC_NS=y
+          CONFIG_PID_NS=y
+          CONFIG_USER_NS=y
+          CONFIG_NET_NS=y
+          CONFIG_SYSVIPC=y
+          CONFIG_SYSVIPC_SYSCTL=y
+          CONFIG_POSIX_MQUEUE=y
+          CONFIG_POSIX_MQUEUE_SYSCTL=y
+          CONFIG_DEVTMPFS=y
+          CONFIG_DEVTMPFS_MOUNT=y
+          CONFIG_NTSYNC=y
+          CONFIG_MACVLAN=y
+          CONFIG_CGROUP_PIDS=y
+          CONFIG_CFS_BANDWIDTH=y
+          CONFIG_CGROUP_BPF=y
+          CONFIG_MEMCG=y
+          CONFIG_BLK_CGROUP=y
+          CONFIG_BRIDGE=y
+          CONFIG_VETH=y
+          CONFIG_TUN=y
+          CONFIG_OVERLAY_FS=y
+          CONFIG_FUSE_FS=y
+          DSDSEOF
+          echo "Droidspaces configs appended: 24 items"
           fi
 
           if [ "$KERNEL_VERSION" = "6.1" ] || [ "$KERNEL_VERSION" = "6.6" ] || [ "$KERNEL_VERSION" = "6.12" ]; then
